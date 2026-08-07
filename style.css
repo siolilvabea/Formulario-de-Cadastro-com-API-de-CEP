@@ -1,0 +1,26 @@
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0; /* Fundo da página cinza bem claro */
+    padding: 20px;
+}
+
+fieldset {
+    background-color: white; /* Deixa a área do formulário branca */
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 5px;
+    margin-bottom: 10px;
+    width: 250px;
+}
+
+button {
+    background-color: rgb(130, 160, 172);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}

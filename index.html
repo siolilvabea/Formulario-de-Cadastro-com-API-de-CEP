@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Cadastro</h1>
+
+<fieldset>
+        <legend>Dados Pessoais</legend>
+
+        <label for="nomeDigitado">Nome</label>
+        <br>
+        <input type="text" id="nomeDigitado">
+        <br>
+        
+        <label for="sobrenomeDigitado">Sobrenome</label>
+        <br>
+        <input type="text" id="sobrenomeDigitado">
+        <br>
+        
+        <label for="RGDigitado">RG</label>
+        <br>
+        <input type="text" id="RGDigitado">
+        <br>
+        
+        <label for="nascimentoDigitado">Data de Nascimento</label>
+        <br>
+        <input type="text" id="nascimentoDigitado">
+        <br>
+        
+        <label for="estadocivilDigitado">Estado Civil</label>
+        <br>
+        <input type="text" id="estadocivilDigitado">
+        <br>
+        
+        <label for="CPFDigitado">CPF</label>
+        <br>
+        <input type="text" id="CPFDigitado">
+        <br>
+        
+        <label for="escolaridadeDigitado">Escolaridade</label><br>
+        <input type="text" id="escolaridadeDigitado"><br>
+        
+        <label for="emailDigitado">E-mail</label>
+        <br>
+        <input type="email" id="emailDigitado">
+        <br>
+        
+        <label for="telefoneDigitado">Telefone</label>
+        <br>
+        <input type="text" id="telefoneDigitado">
+        <br>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Endereço</legend>
+
+        <label for="cep">CEP:</label>
+        <br>
+        <input type="text" id="cep" autocomplete="off" maxlength="8" placeholder="Digite apenas números">
+        <br>
+
+        <label for="rua">Rua:</label>
+        <br>
+        <input type="text" id="rua" readonly>
+        <br>
+
+        <label for="numero">Número:</label>
+        <br>
+        <input type="text" id="numero">
+        <br>
+
+        <label for="bairro">Bairro</label>
+        <br>
+        <input type="text" id="bairro" readonly>
+        <br>
+
+        <label for="cidade">Cidade:</label>
+        <br>
+        <input type="text" id="cidade" readonly>
+        <br>
+
+        <label for="estado">Estado:</label>
+        <br>
+        <input type="text" id="estado" readonly>
+        <br>
+
+        <label for="regiao">Região:</label>
+        <br>
+        <input type="text" id="regiao" readonly>
+        <br>
+        
+        <label for="ddd">DDD:</label>
+        <br>
+        <input type="text" id="ddd" readonly>
+        <br>
+
+    </fieldset>
+
+    <br>
+
+        <button onclick="envio()">Enviar</button>
+
+    <p id="texto1">Aguardando nome...</p>
+    <p id="texto2">Aguardando sobrenome...</p>
+    <p id="texto3">Aguardando RG...</p>
+    <p id="texto4">Aguardando Data de Nascimento...</p>
+    <p id="texto5">Aguardando Estado Civil...</p>
+    <p id="texto6">Aguardando CPF...</p>
+    <p id="texto7">Aguardando Escolaridade...</p>
+    <p id="texto8">Aguardando E-mail...</p>
+    <p id="texto9">Aguardando Telefone...</p>
+
+</body>
+
+<script>
+    function envio() {
+    let nome = document.getElementById('nomeDigitado').value 
+
+    console.log(nome)
+    document.getElementById('texto1').innerHTML = "Nome: " + nome
+
+    let sobrenome = document.getElementById('sobrenomeDigitado').value 
+
+    console.log(sobrenome)
+      document.getElementById('texto2').innerHTML = "Sobrenome: " + sobrenome
+
+    let RG = document.getElementById('RGDigitado').value
+
+    console.log(RG)
+      document.getElementById('texto3').innerHTML = "RG: " + RG
+
+    let nascimento = document.getElementById('nascimentoDigitado').value
+
+    console.log(nascimento)
+      document.getElementById('texto4').innerHTML = "Data de Nascimento: " + nascimento
+
+    let estadocivil = document.getElementById('estadocivilDigitado').value
+
+    console.log(estadocivil)
+      document.getElementById('texto5').innerHTML = "Estado Civil: " + estadocivil
+
+    let CPF = document.getElementById('CPFDigitado').value
+
+    console.log(CPF)
+      document.getElementById('texto6').innerHTML = "CPF: " + CPF
+
+    let escolaridade = document.getElementById('escolaridadeDigitado').value
+
+    console.log(escolaridade)
+      document.getElementById('texto7').innerHTML = "Escolaridade: " + escolaridade
+
+    let email = document.getElementById('emailDigitado').value
+
+    console.log(email)
+      document.getElementById('texto8').innerHTML = "E-mail: " + email
+
+    let telefone = document.getElementById('telefoneDigitado').value
+
+    console.log(telefone)
+      document.getElementById('texto9').innerHTML = "Telefone: " + telefone
+}
+    //preencher os inputs com arrow functions
+    const preencherFormulario = (endereco) => {
+    document.getElementById("rua").value = endereco.logradouro;
+    document.getElementById("bairro").value = endereco.bairro;
+    document.getElementById("cidade").value = endereco.localidade;
+    document.getElementById("estado").value = endereco.uf;
+    document.getElementById("regiao").value = endereco.regiao;
+    document.getElementById("ddd").value = endereco.ddd;
+}
+//autopreenchimento
+const cepValido = (cep) => {
+    if (cep.length == 8) {
+        return true;
+    } else {
+        return false;
+    }
+}
+//buscar API
+//Com async e await podemos trabalhar com código assíncrono em um estilo mais parecido com o bom e velho código síncrono.
+const pesquisarCep = async () => {
+    const cep = document.getElementById("cep").value;
+    const url = `https://viacep.com.br/ws/${cep}/json/`;
+
+    if (cepValido(cep)) {
+        const dados = await fetch(url);
+        const endereco = await dados.json();
+            preencherFormulario(endereco);
+
+            if (endereco.hasOwnProperty('erro')) {
+                    alert("CEP não encontrado!");
+                    limparFormulario();
+                } else {
+                    preencherFormulario(endereco);
+                }
+            } else {
+                if(cep.length > 0) {
+                    alert("CEP inválido! Digite 8 números.");
+                    limparFormulario();
+                }
+            }
+        }
+
+document.getElementById("cep").addEventListener("focusout", pesquisarCep);
+</script>
+</html>
